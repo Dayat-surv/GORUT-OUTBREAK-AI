@@ -1,10 +1,10 @@
-const CACHE='gorut-outbreak-ai-final-v185.1';
+const CACHE='gorut-outbreak-ai-final-v185.2';
 const ASSETS=[
   './',
   './index.html',
   './premium.css?v=158',
   './favicon.svg',
-  './app.js?v=185.1',
+  './app.js?v=185.2',
   './backend-config.js',
   './manifest.webmanifest',
   './mobile.html',
