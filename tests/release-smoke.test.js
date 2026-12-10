@@ -16,6 +16,7 @@ assert.match(index, /app\.js\?v=185\.2/, 'main page must load the current cache-
 assert.match(sw, /gorut-outbreak-ai-final-v185\.2/, 'service worker cache version must match the current release');
 assert.match(sw, /app\.js\?v=185\.2/, 'service worker must precache the exact current application script');
 assert.match(sw, /premium\.css\?v=158/, 'service worker must precache premium styling');
+assert.match(sw, /\.catch\(\(\)=>cached\|\|Response\.error\(\)\)/, 'service worker must return a valid Response when a network request fails without a cached copy');
 const appJs = read('app.js');
 assert.match(appJs, /functions\.invoke\('delete-investigation'/, 'investigation deletion must use the authenticated Edge Function');
 assert.match(appJs, /if\(!serverSummary\|\|serverSummary.deleted!==true\)/, 'local investigation data must remain unchanged unless the server confirms deletion');
