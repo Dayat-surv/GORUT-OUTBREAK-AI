@@ -5384,6 +5384,7 @@ try{installBrandingV184();}catch(e){}
       var updatedAnswers=Object.assign({},c.answers&&typeof c.answers==='object'?c.answers:{});
       answerEls.forEach(function(el){
         var k=el.getAttribute('data-answer-key'),raw=el.value,prior=updatedAnswers[k];
+        if(prior===null&&String(raw).trim()==='')return;
         if(typeof prior==='object'&&prior!==null){
           try{updatedAnswers[k]=JSON.parse(raw)}catch(parseErr){updatedAnswers[k]=raw}
         }else updatedAnswers[k]=raw;
