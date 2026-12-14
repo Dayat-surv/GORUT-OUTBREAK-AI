@@ -458,7 +458,7 @@ window.gorutHandleLogin = async function () {
       (emailFields.find(function(el){return el.offsetParent!==null;})||emailFields[0])?.focus();
       return;
     }
-    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
       showMsg('Format email belum valid. Periksa kembali alamat email akun Production.',false);
       emailField?.focus();
       return;
