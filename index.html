@@ -447,8 +447,22 @@ window.gorutHandleLogin = async function () {
     var newPass=document.getElementById('newPassword');if(newPass)newPass.focus();
   }
   window.gorutRequestPasswordReset=async function(){
-    var email=(document.getElementById('email')?.value||'').trim();
-    if(!email){showMsg('Masukkan email akun terlebih dahulu, lalu pilih “Lupa kata sandi?”.',false);document.getElementById('email')?.focus();return;}
+    /* Dua versi formulir login pernah digunakan: #email dan #v45LoginName.
+       Pilih kolom yang berisi alamat email agar formulir lama yang tersembunyi
+       tidak menghalangi pemulihan pada layar login aktif. */
+    var emailFields=[document.getElementById('email'),document.getElementById('v45LoginName')].filter(Boolean);
+    var emailField=emailFields.find(function(el){return (el.value||'').trim();});
+    var email=(emailField?.value||'').trim();
+    if(!email){
+      showMsg('Masukkan email akun Production terlebih dahulu, lalu pilih “Lupa kata sandi?”.',false);
+      (emailFields.find(function(el){return el.offsetParent!==null;})||emailFields[0])?.focus();
+      return;
+    }
+    if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)){
+      showMsg('Format email belum valid. Periksa kembali alamat email akun Production.',false);
+      emailField?.focus();
+      return;
+    }
     try{
       var sb=await client();
       var redirectTo=window.location.origin+window.location.pathname+'?password-recovery=1';
