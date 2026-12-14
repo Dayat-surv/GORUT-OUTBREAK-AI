@@ -433,6 +433,7 @@ window.gorutHandleLogin = async function () {
     if(el){el.style.display='block';el.textContent=text;el.style.background=ok?'#ecfdf3':'#eff6ff';el.style.borderLeftColor=ok?'#16803c':'#1769aa';}
   }
   function showRecovery(){
+    window.__GORUT_PASSWORD_RECOVERY_ACTIVE=true;
     /* Pemulihan harus tampil meski aplikasi sebelumnya masih menyimpan sesi lokal/demo. */
     var login=document.getElementById('login');
     var app=document.getElementById('app');
@@ -446,6 +447,7 @@ window.gorutHandleLogin = async function () {
     var email=document.getElementById('email');if(email)email.removeAttribute('required');
     var newPass=document.getElementById('newPassword');if(newPass)newPass.focus();
   }
+  window.gorutShowPasswordRecovery=showRecovery;
   window.gorutRequestPasswordReset=async function(){
     /* Dua versi formulir login pernah digunakan: #email dan #v45LoginName.
        Pilih kolom yang berisi alamat email agar formulir lama yang tersembunyi
@@ -488,6 +490,8 @@ window.gorutHandleLogin = async function () {
       if(!s.data.session)throw new Error('Sesi pemulihan tidak ditemukan. Buka kembali tautan terbaru dari email pemulihan.');
       var r=await sb.auth.updateUser({password:p});
       if(r.error)throw r.error;
+      window.__GORUT_PASSWORD_RECOVERY_ACTIVE=false;
+      try{window.history.replaceState({},document.title,window.location.pathname);}catch(cleanUrlError){}
       showMsg('Kata sandi berhasil diperbarui. Silakan masuk menggunakan email dan kata sandi baru.',true);
       document.getElementById('passwordRecoveryPanel').style.display='none';
       var pass=document.getElementById('password');if(pass){pass.closest('.field').style.display='';pass.value='';}
@@ -501,6 +505,7 @@ window.gorutHandleLogin = async function () {
   var recoveryQuery=new URLSearchParams(window.location.search);
   if(recoveryHash.includes('type=recovery')||
      (recoveryQuery.has('password-recovery')&&recoveryHash.includes('access_token'))){
+    window.__GORUT_PASSWORD_RECOVERY_ACTIVE=true;
     showRecovery();
   }
   (async function(){
