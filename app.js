@@ -3070,6 +3070,14 @@ window.renderDemographyV49=function(){
     const badge=E56('roleBadge');if(badge)badge.textContent='Login diperlukan';
   }
   async function restoreSession56(){
+    /* Sesi dari tautan reset bukan sesi login dashboard. Tahan pemulihan otomatis
+       sampai pengguna menyimpan kata sandi baru secara eksplisit. */
+    if(window.__GORUT_PASSWORD_RECOVERY_ACTIVE){
+      window.GORUT_USER=null;GORUT_USER=null;
+      displayLogin56();
+      if(typeof window.gorutShowPasswordRecovery==='function')window.gorutShowPasswordRecovery();
+      return;
+    }
     const cfg=window.GORUT_BACKEND||{};
     if(!cfg.enabled){
       window.GORUT_USER=null;GORUT_USER=null;
