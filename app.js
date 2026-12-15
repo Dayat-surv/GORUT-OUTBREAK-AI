@@ -1925,6 +1925,11 @@ setTimeout(()=>{try{injectDeletes();v30RefreshAdmin()}catch(e){}},1200);
       '</div>'+
       '</div>';
     v45RoleChanged();
+    /* Login DOM dibangun ulang setelah app.js dimuat. Pulihkan panel password
+       setelah markup baru tersedia agar tidak hilang akibat innerHTML. */
+    if(window.__GORUT_PASSWORD_RECOVERY_ACTIVE&&typeof window.gorutShowPasswordRecovery==='function'){
+      window.gorutShowPasswordRecovery();
+    }
   }
   window.v45ShowLogin=showLogin;
   window.v45RoleChanged=function(){
