@@ -503,8 +503,7 @@ window.gorutHandleLogin = async function () {
   /* Deteksi hash recovery secara langsung; jangan bergantung pada event yang bisa terlewat. */
   var recoveryHash=window.location.hash||'';
   var recoveryQuery=new URLSearchParams(window.location.search);
-  if(recoveryHash.includes('type=recovery')||
-     (recoveryQuery.has('password-recovery')&&recoveryHash.includes('access_token'))){
+  if(recoveryHash.includes('type=recovery')||recoveryQuery.get('password-recovery')==='1'){
     window.__GORUT_PASSWORD_RECOVERY_ACTIVE=true;
     showRecovery();
   }
@@ -516,8 +515,7 @@ window.gorutHandleLogin = async function () {
       });
       /* Periksa lagi setelah client Supabase selesai diinisialisasi. */
       var hashNow=window.location.hash||'';
-      if(hashNow.includes('type=recovery')||
-         (new URLSearchParams(window.location.search).has('password-recovery')&&hashNow.includes('access_token'))){
+      if(hashNow.includes('type=recovery')||new URLSearchParams(window.location.search).get('password-recovery')==='1'){
         showRecovery();
       }
     }catch(e){console.warn('Password recovery initialization:',e.message||e);}
