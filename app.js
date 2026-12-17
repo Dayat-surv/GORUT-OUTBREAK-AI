@@ -3075,8 +3075,12 @@ window.renderDemographyV49=function(){
     const badge=E56('roleBadge');if(badge)badge.textContent='Login diperlukan';
   }
   async function restoreSession56(){
-    /* Sesi dari tautan reset bukan sesi login dashboard. Tahan pemulihan otomatis
-       sampai pengguna menyimpan kata sandi baru secara eksplisit. */
+    /* Sesi dari tautan reset bukan sesi login dashboard. Periksa URL secara
+       langsung agar guard tetap aktif walau penanda global belum sempat dibuat
+       oleh skrip pemulihan di index.html. */
+    const recoveryUrl=new URLSearchParams(window.location.search).get('password-recovery')==='1';
+    const recoveryHash=(window.location.hash||'').includes('type=recovery');
+    if(recoveryUrl||recoveryHash)window.__GORUT_PASSWORD_RECOVERY_ACTIVE=true;
     if(window.__GORUT_PASSWORD_RECOVERY_ACTIVE){
       window.GORUT_USER=null;GORUT_USER=null;
       displayLogin56();
